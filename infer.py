@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""DeformableStrokeDETR v6.2 — standalone inference.
+"""Lineart Stroke DETR v1.0 — standalone inference.
 
 Reads a line-art image (black ink on white paper) and predicts
 variable-radius vector strokes in a single pass.
 
-Outputs (per input image, in --out-dir):
-  <name>.json       variable-radius-strokes v1 JSON (welded canonical strokes)
-  <name>_pred.png   anti-aliased rendering of the predicted strokes
+Main output (per input image, in --out-dir):
+  <name>.clip       CLIP STUDIO PAINT file: vector layer (線) + source
+                    image layer (元絵), ready to edit in CSP
+
+Optional outputs:
+  --json            also write the stroke data as JSON
+  --render          also write an anti-aliased rendering PNG of the strokes
+
+The checkpoint is downloaded automatically from Hugging Face
+(nekomimianko/lineart-stroke-detr) into weights/ when not present.
 
 Usage:
   python infer.py input.png
-  python infer.py input.png --device cpu --out-dir results
-  python infer.py a.png b.png --max-queries 5120
+  python infer.py input.png --thresh 0.4
+  python infer.py input.png --device cpu --json --render
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -28,16 +36,42 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from vectorizer.train_deform_v6 import load_v6_checkpoint
-from vectorizer.eval_deform_v6 import normalize_raw_raster_ink, export_welded_vrs_json
+from vectorizer.eval_deform_v6 import normalize_raw_raster_ink
 from vectorizer.renderer import render_strokes_deterministic
 from vectorizer.vector_metrics import pts_px_to_iso_torch
 
+from clip_export import build_doc, export_clip
+
 DEFAULT_CKPT = ROOT / "weights" / "lineartstroke-detr-v10.pt"
+HF_REPO = "nekomimianko/lineart-stroke-detr"
+HF_FILE = "lineartstroke-detr-v10.pt"
+
+
+def resolve_ckpt(cli_ckpt: str | None) -> Path:
+    if cli_ckpt:
+        p = Path(cli_ckpt)
+        if not p.exists():
+            print(f"checkpoint not found: {p}", file=sys.stderr)
+            raise SystemExit(1)
+        return p
+    if DEFAULT_CKPT.exists():
+        return DEFAULT_CKPT
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError:
+        print("checkpoint not found and huggingface_hub is not installed.\n"
+              "Install it (pip install huggingface_hub) for automatic download,\n"
+              f"or place {HF_FILE} in {DEFAULT_CKPT.parent} manually:\n"
+              f"  https://huggingface.co/{HF_REPO}", file=sys.stderr)
+        raise SystemExit(1)
+    print(f"downloading checkpoint from Hugging Face ({HF_REPO}) ...")
+    return Path(hf_hub_download(HF_REPO, HF_FILE, local_dir=str(DEFAULT_CKPT.parent)))
 
 
 def predict_one(model, device, path: Path, out_dir: Path, exist_thresh: float,
-                max_queries: int) -> dict:
-    gray = np.asarray(Image.open(path).convert("L"), dtype=np.uint8)
+                max_queries: int, want_json: bool, want_render: bool) -> dict:
+    img = Image.open(path)
+    gray = np.asarray(img.convert("L"), dtype=np.uint8)
     H, W = gray.shape
     ink = normalize_raw_raster_ink(gray)
     img_t = torch.from_numpy(ink).to(device)[None, None]
@@ -57,32 +91,44 @@ def predict_one(model, device, path: Path, out_dir: Path, exist_thresh: float,
     t_pred = time.perf_counter() - t0
 
     strokes_np = strokes.cpu().numpy()
-    stats = export_welded_vrs_json(
-        out_dir / f"{path.stem}.json", strokes_np, H=H, W=W, filename=path.name
-    )
+    doc = build_doc(strokes_np, H=H, W=W, filename=path.name)
 
-    if len(strokes) > 0:
-        iso = pts_px_to_iso_torch(strokes, (H, W)).unsqueeze(0)
-        aa = render_strokes_deterministic(
-            iso, hw=(H, W), mode="aa", stroke_chunk=128, tile_size=128
-        )[0, 0]
-        out_u8 = np.clip((1.0 - aa.float().cpu().numpy()) * 255.0, 0, 255).astype(np.uint8)
-    else:
-        out_u8 = np.full((H, W), 255, dtype=np.uint8)
-    Image.fromarray(out_u8, mode="L").save(out_dir / f"{path.stem}_pred.png")
+    clip_path = out_dir / f"{path.stem}.clip"
+    export_clip(doc, clip_path, image_rgba=np.asarray(img.convert("RGBA")))
+
+    if want_json:
+        (out_dir / f"{path.stem}.json").write_text(
+            json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    if want_render:
+        if len(strokes) > 0:
+            iso = pts_px_to_iso_torch(strokes, (H, W)).unsqueeze(0)
+            aa = render_strokes_deterministic(
+                iso, hw=(H, W), mode="aa", stroke_chunk=128, tile_size=128
+            )[0, 0]
+            out_u8 = np.clip((1.0 - aa.float().cpu().numpy()) * 255.0, 0, 255).astype(np.uint8)
+        else:
+            out_u8 = np.full((H, W), 255, dtype=np.uint8)
+        Image.fromarray(out_u8, mode="L").save(out_dir / f"{path.stem}_pred.png")
 
     return {"input": str(path), "size": [W, H], "strokes_raw": int(len(strokes)),
-            "welded": stats, "predict_sec": round(t_pred, 3)}
+            "welded": doc["stats"], "predict_sec": round(t_pred, 3),
+            "clip": str(clip_path)}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="DeformableStrokeDETR v6.2 inference")
+    ap = argparse.ArgumentParser(description="Lineart Stroke DETR v1.0 inference")
     ap.add_argument("inputs", nargs="+", help="input line-art image(s), black on white")
-    ap.add_argument("--ckpt", default=str(DEFAULT_CKPT), help="inference checkpoint (.pt)")
+    ap.add_argument("--ckpt", default=None,
+                    help="inference checkpoint (.pt); default: weights/ file, "
+                         "downloaded from Hugging Face when missing")
     ap.add_argument("--out-dir", default="outputs", help="output directory")
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
-    ap.add_argument("--exist-thresh", type=float, default=0.5)
+    ap.add_argument("--exist-thresh", "--thresh", dest="exist_thresh", type=float,
+                    default=0.5, help="stroke existence threshold")
     ap.add_argument("--max-queries", type=int, default=5120)
+    ap.add_argument("--json", action="store_true", help="also write stroke JSON")
+    ap.add_argument("--render", action="store_true",
+                    help="also write an anti-aliased rendering PNG")
     args = ap.parse_args()
 
     if args.device == "auto":
@@ -92,10 +138,7 @@ def main() -> int:
     if device.type == "cuda":
         torch.cuda.set_per_process_memory_fraction(0.88, device=device.index or 0)
 
-    ckpt = Path(args.ckpt)
-    if not ckpt.exists():
-        print(f"checkpoint not found: {ckpt}", file=sys.stderr)
-        return 1
+    ckpt = resolve_ckpt(args.ckpt)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -108,9 +151,11 @@ def main() -> int:
         if not path.exists():
             print(f"skip (not found): {path}", file=sys.stderr)
             continue
-        r = predict_one(model, device, path, out_dir, args.exist_thresh, args.max_queries)
+        r = predict_one(model, device, path, out_dir, args.exist_thresh,
+                        args.max_queries, args.json, args.render)
         print(f"{path.name}: {r['size'][0]}x{r['size'][1]}, "
-              f"{r['strokes_raw']} strokes, predict {r['predict_sec']}s -> {out_dir}")
+              f"{r['welded']['stroke_count']} strokes, predict {r['predict_sec']}s "
+              f"-> {r['clip']}")
     return 0
 
 

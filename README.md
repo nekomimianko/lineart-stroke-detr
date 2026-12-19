@@ -12,24 +12,16 @@
 ```bash
 pip install -r requirements.txt
 
-# 重みは Hugging Face から取得して weights/ に配置
-#   https://huggingface.co/nekomimianko/lineart-stroke-detr
-pip install huggingface_hub
-python -c "from huggingface_hub import hf_hub_download; hf_hub_download("nekomimianko/lineart-stroke-detr", "lineartstroke-detr-v10.pt", local_dir="weights")"
-# SHA-256 は weights/manifest.json 参照
-
-python infer.py examples/cat_clean.png
-# -> outputs/cat_clean.json        （ベクターストローク）
-# -> outputs/cat_clean_pred.png    （予測のAAレンダリング）
+python infer.py input.png
+# -> outputs/input.clip   （CLIP STUDIO PAINT で開けるベクターレイヤー＋元絵レイヤー）
 ```
 
-CPU でも動きます（`--device cpu`）。GPU があれば自動で使います。
+- 重みは初回実行時に Hugging Face から自動で `weights/` にダウンロードされます
+  （https://huggingface.co/nekomimianko/lineart-stroke-detr、手動配置も可）
+- `--thresh 0.5` でストロークの存在しきい値を調整できます（小さいほど線が増える）
+- `--json` でストロークの JSON、`--render` で予測レンダリング PNG も一緒に出力できます
 
-```bash
-python infer.py page1.png page2.png --out-dir results --max-queries 5120
-```
-
-### 主なオプション
+## 主なオプション
 
 | オプション | 既定値 | 説明 |
 |---|---|---|

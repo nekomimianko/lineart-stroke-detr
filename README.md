@@ -9,11 +9,11 @@
 
 ## サンプル（上段：入力、下段：モデル出力のレンダリング）
 
-幾何模様（矩形・平行線・楕円。平行線は 、他は 0.5）
+幾何模様（矩形・平行線・楕円。平行線は `--thresh 0.35`、他は 0.5）
 
 ![geometry samples](docs/samples_geometry.jpg)
 
-漫画風の線画（いずれも ）
+漫画風の線画（いずれも `--thresh 0.5`）
 
 ![manga samples](docs/samples_manga.jpg)
 

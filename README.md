@@ -8,12 +8,13 @@
 
 写真などで線画あまり出ない場合は、しきい値を下げてみてください（既定0.5 写真は0.35程度に下げた方が良い）
 
-## 推論結果サンプル（上段：入力、下段：モデル出力のレンダリング）
+## サンプル
 
-![manga samples](docs/samples_manga.jpg)
+![samples 1](docs/samples_viz1.jpg)
 
-ベタは輪郭化されトーンは抑制されます。
+![samples 2](docs/samples_viz2.jpg)
 
+![samples 3](docs/samples_viz3.jpg)
 
 ## モデル重み
 `DeformableStrokeDETR`（65.02M パラメ

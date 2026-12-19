@@ -21,9 +21,9 @@
 ベタは輪郭化されトーンは抑制されます。
 
 ## モデル重み
-Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr
-- モデル: `DeformableStrokeDETR`（65.02M パラメータ）
-- チェックポイント: step 30,000 の EMA 重み（推論用スリム版、248 MB）
+`DeformableStrokeDETR`（65.02M パラメ
+
+Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr 
 
 必要VRAMは入力サイズと含まれるストローク数によりますが、概ね1〜10GB程度です。
 軽いのでCPUでも推論できなくはないです。処理時間は速いGPUなら0.1〜0.2秒程度。速いCPUなら7秒程度でした。

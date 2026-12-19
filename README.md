@@ -25,7 +25,7 @@ python infer.py input.png
 
 | オプション | 既定値 | 説明 |
 |---|---|---|
-| `--ckpt` | `weights/lineartstroke-detr-v10.pt` | 推論用チェックポイント |
+| `--ckpt` | `weights/lineartstroke-detr-v10.pt` |  推論用チェックポイント（既定は weights/ のファイル、無ければ HF から自動取得）|
 | `--device` | `auto` | `cpu` / `cuda` / `auto` |
 | `--exist-thresh` | `0.5` | ストローク存在の閾値 |
 | `--max-queries` | `5120` | クエリ上限（高密度ページ向け） |

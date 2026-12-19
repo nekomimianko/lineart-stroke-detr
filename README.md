@@ -83,4 +83,6 @@ requirements.txt
 
 ## ライセンス
 
-MIT License（`LICENSE` 参照）。
+本プロジェクトのコードとモデル重みは **CC BY-NC 4.0（表示 - 非営利）** です（`LICENSE` 参照）。
+商用利用はできません。
+例外として、同梱の `vendor/clipvec/` は MIT License（フォルダ内の `LICENSE` 参照）です。

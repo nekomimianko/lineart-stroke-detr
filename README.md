@@ -1,4 +1,4 @@
-# Vectorizer v6.2 — DeformableStrokeDETR
+# Lineart Stroke DETR v1.0
 
 線画・漫画原稿の画像から、**可変幅ベクターストローク**（32点スプライン `(x, y, radius)` の集合）を単一パスで推論するモデルです。出力は `variable-radius-strokes v1` JSON 形式で、そのままベクター編集や CLIP STUDIO PAINT 連携の下地として使えます。
 
@@ -12,7 +12,11 @@
 ```bash
 pip install -r requirements.txt
 
-# 重みを weights/ に配置（deform_v62_foundation_infer.pt、SHA-256 は weights/manifest.json 参照）
+# 重みは Hugging Face から取得して weights/ に配置
+#   https://huggingface.co/nekomimianko/lineart-stroke-detr
+pip install huggingface_hub
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download("nekomimianko/lineart-stroke-detr", "lineartstroke-detr-v10.pt", local_dir="weights")"
+# SHA-256 は weights/manifest.json 参照
 
 python infer.py examples/cat_clean.png
 # -> outputs/cat_clean.json        （ベクターストローク）
@@ -29,7 +33,7 @@ python infer.py page1.png page2.png --out-dir results --max-queries 5120
 
 | オプション | 既定値 | 説明 |
 |---|---|---|
-| `--ckpt` | `weights/deform_v62_foundation_infer.pt` | 推論用チェックポイント |
+| `--ckpt` | `weights/lineartstroke-detr-v10.pt` | 推論用チェックポイント |
 | `--device` | `auto` | `cpu` / `cuda` / `auto` |
 | `--exist-thresh` | `0.5` | ストローク存在の閾値 |
 | `--max-queries` | `5120` | クエリ上限（高密度ページ向け） |
@@ -71,7 +75,7 @@ python infer.py page1.png page2.png --out-dir results --max-queries 5120
 ```
 infer.py                 推論CLI（入口はこれだけ）
 weights/
-  deform_v62_foundation_infer.pt   推論用EMA重み（248 MB）
+  lineartstroke-detr-v10.pt   推論用EMA重み（248 MB）
   manifest.json                    重みのSHA-256・設定・ベンチマーク
 src/vectorizer/          モデル実装（推論に必要なモジュールのみを同梱）
 examples/                サンプル入力

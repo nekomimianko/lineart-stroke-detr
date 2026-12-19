@@ -32,7 +32,7 @@ from vectorizer.eval_deform_v6 import normalize_raw_raster_ink, export_welded_vr
 from vectorizer.renderer import render_strokes_deterministic
 from vectorizer.vector_metrics import pts_px_to_iso_torch
 
-DEFAULT_CKPT = ROOT / "weights" / "deform_v62_foundation_infer.pt"
+DEFAULT_CKPT = ROOT / "weights" / "lineartstroke-detr-v10.pt"
 
 
 def predict_one(model, device, path: Path, out_dir: Path, exist_thresh: float,

@@ -19,7 +19,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from vectorizer.schema import N_POINTS
+from lineart_stroke_detr.schema import N_POINTS
 
 
 def _make_dct_basis(n_points: int, k_modes: int) -> torch.Tensor:

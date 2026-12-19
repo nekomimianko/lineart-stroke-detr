@@ -27,7 +27,7 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path("outputs/.mplcache").resolve()))
 import numpy as np
 from PIL import Image, ImageDraw
 
-from vectorizer.schema import resample_polyline
+from lineart_stroke_detr.schema import resample_polyline
 
 
 def canonicalize_open_strokes_v6_px(pts_px: np.ndarray, closed: np.ndarray | None = None) -> np.ndarray:
@@ -1330,8 +1330,8 @@ def save_calligraphic_preview_16(
     import matplotlib.pyplot as plt
     import torch
 
-    from vectorizer.renderer import render_strokes_deterministic
-    from vectorizer.vector_metrics import pts_px_to_iso_torch
+    from lineart_stroke_detr.renderer import render_strokes_deterministic
+    from lineart_stroke_detr.vector_metrics import pts_px_to_iso_torch
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     rng = np.random.default_rng(seed)

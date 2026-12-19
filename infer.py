@@ -35,10 +35,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from vectorizer.train_deform_v6 import load_v6_checkpoint
-from vectorizer.eval_deform_v6 import normalize_raw_raster_ink
-from vectorizer.renderer import render_strokes_deterministic
-from vectorizer.vector_metrics import pts_px_to_iso_torch
+from lineart_stroke_detr.train_deform_v6 import load_v6_checkpoint
+from lineart_stroke_detr.eval_deform_v6 import normalize_raw_raster_ink
+from lineart_stroke_detr.renderer import render_strokes_deterministic
+from lineart_stroke_detr.vector_metrics import pts_px_to_iso_torch
 
 from clip_export import build_doc, export_clip
 

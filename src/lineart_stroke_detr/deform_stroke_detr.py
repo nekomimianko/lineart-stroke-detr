@@ -32,8 +32,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
-from vectorizer.dit_v3 import _Axial2DBlock, _ConvResBlockV3, _RoPESDPAAttention, _apply_2d_rope_multiscale
-from vectorizer.tokenizer import _make_dct_basis
+from lineart_stroke_detr.dit_v3 import _Axial2DBlock, _ConvResBlockV3, _RoPESDPAAttention, _apply_2d_rope_multiscale
+from lineart_stroke_detr.tokenizer import _make_dct_basis
 
 
 class _FastRoPESDPAAttention(_RoPESDPAAttention):

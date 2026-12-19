@@ -42,7 +42,7 @@ def build_doc(strokes_np: np.ndarray, H: int, W: int, filename: str = "") -> dic
     """Weld raw predicted segments into canonical strokes and build the
     stroke document (same construction as the VRS JSON export)."""
     sys.path.insert(0, str(ROOT / "src"))
-    from vectorizer.eval_deform_v6 import weld_tangent_continuous_strokes_px
+    from lineart_stroke_detr.eval_deform_v6 import weld_tangent_continuous_strokes_px
 
     chains, closed_flags = weld_tangent_continuous_strokes_px(strokes_np)
     stroke_objs = []

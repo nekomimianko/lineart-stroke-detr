@@ -23,7 +23,7 @@ from scipy.optimize import linear_sum_assignment
 import torch
 import torch.nn.functional as F
 
-from vectorizer.renderer import render_strokes_deterministic
+from lineart_stroke_detr.renderer import render_strokes_deterministic
 
 
 def pts_px_to_iso_torch(pts_px: torch.Tensor, hw: tuple[int, int]) -> torch.Tensor:

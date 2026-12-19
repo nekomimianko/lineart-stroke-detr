@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from vectorizer.schema import N_POINTS, resample_polyline
+from lineart_stroke_detr.schema import N_POINTS, resample_polyline
 
 
 @dataclass

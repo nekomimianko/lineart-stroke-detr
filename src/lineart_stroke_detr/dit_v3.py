@@ -28,9 +28,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from vectorizer.dit import SetDiffusionSchedule, _sinusoidal_timestep_emb
-from vectorizer.renderer import render_manga_composite, render_strokes_deterministic
-from vectorizer.tokenizer import _make_dct_basis
+from lineart_stroke_detr.dit import SetDiffusionSchedule, _sinusoidal_timestep_emb
+from lineart_stroke_detr.renderer import render_manga_composite, render_strokes_deterministic
+from lineart_stroke_detr.tokenizer import _make_dct_basis
 
 
 def _apply_2d_rope_partial(

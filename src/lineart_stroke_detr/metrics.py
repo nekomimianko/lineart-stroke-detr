@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from vectorizer.renderer import render_strokes_deterministic
+from lineart_stroke_detr.renderer import render_strokes_deterministic
 
 
 @torch.no_grad()

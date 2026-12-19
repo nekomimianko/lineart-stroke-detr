@@ -60,7 +60,7 @@ infer.py                 推論CLI
 weights/
   lineartstroke-detr-v10.pt   推論用EMA重み（248 MB）
   manifest.json                    重みのSHA-256・設定・ベンチマーク
-src/vectorizer/          モデル実装（推論に必要なモジュールのみを同梱）
+src/lineart_stroke_detr/          モデル実装（推論に必要なモジュールのみを同梱）
 examples/                サンプル入力
 requirements.txt
 ```

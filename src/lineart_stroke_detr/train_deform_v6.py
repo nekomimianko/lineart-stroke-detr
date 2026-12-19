@@ -37,25 +37,25 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from vectorizer.deform_stroke_detr import (
+from lineart_stroke_detr.deform_stroke_detr import (
     DeformableStrokeDETR,
     DeformableStrokeLoss,
     merge_converged_curve_clusters,
 )
-from vectorizer.metrics import _make_error_overlay
-from vectorizer.renderer import render_strokes_deterministic
-from vectorizer.schema import resample_polyline
-from vectorizer.synth_calligraphic import (
+from lineart_stroke_detr.metrics import _make_error_overlay
+from lineart_stroke_detr.renderer import render_strokes_deterministic
+from lineart_stroke_detr.schema import resample_polyline
+from lineart_stroke_detr.synth_calligraphic import (
     canonicalize_open_strokes_v6_px,
     sample_calligraphic_scene_with_fill_px,
     split_closed_and_winding_px,
 )
-from vectorizer.vector_metrics import (
+from lineart_stroke_detr.vector_metrics import (
     evaluate_vector_structure,
     pts_iso_to_px_torch,
     pts_px_to_iso_torch,
 )
-from vectorizer.vrs_io import _clip_polyline_to_box
+from lineart_stroke_detr.vrs_io import _clip_polyline_to_box
 
 CROP_BUCKETS_V6: list[tuple[int, int]] = [
     (512, 512),

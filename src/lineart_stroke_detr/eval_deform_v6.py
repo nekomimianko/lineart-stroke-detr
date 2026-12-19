@@ -30,17 +30,17 @@ import numpy as np
 from PIL import Image
 import torch
 
-from vectorizer.deform_stroke_detr import merge_converged_curve_clusters
-from vectorizer.renderer import render_strokes_deterministic
-from vectorizer.synth_calligraphic import weld_tangent_continuous_strokes_px
-from vectorizer.train_deform_v6 import (
+from lineart_stroke_detr.deform_stroke_detr import merge_converged_curve_clusters
+from lineart_stroke_detr.renderer import render_strokes_deterministic
+from lineart_stroke_detr.synth_calligraphic import weld_tangent_continuous_strokes_px
+from lineart_stroke_detr.train_deform_v6 import (
     CleanLineV6Bank,
     _pick_dense_zoom_roi,
     compute_vector_composite_score,
     evaluate_pages_v6,
     load_v6_checkpoint,
 )
-from vectorizer.vector_metrics import evaluate_vector_structure, pts_px_to_iso_torch
+from lineart_stroke_detr.vector_metrics import evaluate_vector_structure, pts_px_to_iso_torch
 
 
 def normalize_raw_raster_ink(gray_u8: np.ndarray) -> np.ndarray:

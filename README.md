@@ -10,21 +10,10 @@
 
 ## 推論結果サンプル（上段：入力、下段：モデル出力のレンダリング）
 
-幾何模様（矩形・平行線・楕円。平行線のような密集部で欠ける場合はしきい値を下げると出ます。
-
-![geometry samples](docs/samples_geometry.jpg)
-
-線画
-
 ![manga samples](docs/samples_manga.jpg)
 
 ベタは輪郭化されトーンは抑制されます。
 
-写真。学習させていませんがそこそこ出ます。
-
-入力画像をもう少し調整するかしきい値を調整したら使えるかもしれません。
-
-![photo samples](docs/samples_photo.jpg)
 
 ## モデル重み
 `DeformableStrokeDETR`（65.02M パラメ

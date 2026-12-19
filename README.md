@@ -20,6 +20,10 @@
 
 ベタは輪郭化されトーンは抑制されます。
 
+写真（学習対象外の参考例）
+
+![photo samples](docs/samples_photo.jpg)
+
 ## モデル重み
 `DeformableStrokeDETR`（65.02M パラメ
 

@@ -26,7 +26,7 @@ Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr
 - チェックポイント: step 30,000 の EMA 重み（推論用スリム版、248 MB）
 
 必要VRAMは入力サイズと含まれるストローク数によりますが、概ね1〜10GB程度です。
-軽いのでCPUでも推論できます。処理時間はGPUなら0.1,2秒程度。CPUなら10秒以内です。
+軽いのでCPUでも推論できます。処理時間は速いGPUなら0.1〜0.2秒程度。速いCPUなら10秒以内です。
 
 
 ## クイックスタート

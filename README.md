@@ -10,8 +10,6 @@
 
 ## サンプル
 
-![samples 1](docs/samples_viz1.jpg)
-
 ![samples 2](docs/samples_viz2.jpg)
 
 ![samples 3](docs/samples_viz3.jpg)

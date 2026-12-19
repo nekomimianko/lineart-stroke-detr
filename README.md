@@ -39,7 +39,7 @@ python infer.py input.png
 ```
 
 - 重みは初回実行時に Hugging Face から自動で `weights/` にダウンロードされます
-  （https://huggingface.co/nekomimianko/lineart-stroke-detr）
+  （ https://huggingface.co/nekomimianko/lineart-stroke-detr ）
 - `--thresh 0.5` でストロークの存在しきい値（小さいほど線が増える）
 - `--render` 予測レンダリング PNG も一緒に出力
 

@@ -27,7 +27,7 @@ Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr
 
 ![manga samples](docs/samples_manga.jpg)
 
-ベタやトーンは輪郭化・抑制されます。
+ベタは輪郭化されトーンは抑制されます。
 
 ## クイックスタート
 
@@ -39,9 +39,9 @@ python infer.py input.png
 ```
 
 - 重みは初回実行時に Hugging Face から自動で `weights/` にダウンロードされます
-  （https://huggingface.co/nekomimianko/lineart-stroke-detr、手動配置も可）
-- `--thresh 0.5` でストロークの存在しきい値を調整できます（小さいほど線が増える）
-- `--json` でストロークの JSON、`--render` で予測レンダリング PNG も一緒に出力できます
+  （https://huggingface.co/nekomimianko/lineart-stroke-detr）
+- `--thresh 0.5` でストロークの存在しきい値（小さいほど線が増える）
+- `--render` 予測レンダリング PNG も一緒に出力
 
 ## 主なオプション
 
@@ -56,7 +56,7 @@ python infer.py input.png
 ## 構成
 
 ```
-infer.py                 推論CLI（入口はこれだけ）
+infer.py                 推論CLI
 weights/
   lineartstroke-detr-v10.pt   推論用EMA重み（248 MB）
   manifest.json                    重みのSHA-256・設定・ベンチマーク

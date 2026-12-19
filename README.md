@@ -8,16 +8,7 @@
 
 写真などで線画あまり出ない場合は、しきい値を下げてみてください（既定0.5 写真は0.35程度に下げた方が良い）
 
-
-## モデル重み
-Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr
-- モデル: `DeformableStrokeDETR`（65.02M パラメータ）
-- チェックポイント: step 30,000 の EMA 重み（推論用スリム版、248 MB）
-
-必要VRAMは入力サイズと含まれるストローク数によりますが、概ね1〜10GB程度です。
-軽いのでCPUでも推論できます。処理時間はGPUなら0.1,2秒程度。CPUなら10秒以内です。
-
-## サンプル（上段：入力、下段：モデル出力のレンダリング）
+## 推論結果サンプル（上段：入力、下段：モデル出力のレンダリング）
 
 幾何模様（矩形・平行線・楕円。平行線は欠けていますがしきい値を下げると出ます。
 
@@ -28,6 +19,15 @@ Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr
 ![manga samples](docs/samples_manga.jpg)
 
 ベタは輪郭化されトーンは抑制されます。
+
+## モデル重み
+Huggingace: https://huggingface.co/nekomimianko/lineart-stroke-detr
+- モデル: `DeformableStrokeDETR`（65.02M パラメータ）
+- チェックポイント: step 30,000 の EMA 重み（推論用スリム版、248 MB）
+
+必要VRAMは入力サイズと含まれるストローク数によりますが、概ね1〜10GB程度です。
+軽いのでCPUでも推論できます。処理時間はGPUなら0.1,2秒程度。CPUなら10秒以内です。
+
 
 ## クイックスタート
 

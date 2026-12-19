@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+outputs/
+.venv/
+
+# weights are distributed as a release asset (248 MB > git file limit)
+weights/*.pt

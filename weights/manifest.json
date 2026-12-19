@@ -1,0 +1,87 @@
+{
+  "model_name": "DeformableStrokeDETR v6.2 (Foundation Model Candidate)",
+  "version": "6.2.0",
+  "archived_at": "2026-12-18",
+  "step": 30000,
+  "parameters": 65021538,
+  "files": {
+    "inference_ema_checkpoint": {
+      "path": "models/v62_foundation/deform_v62_foundation_infer.pt",
+      "size_mb": 248.22,
+      "sha256": "4d260a6acb8f83b4e7a0e4363c12367e5c43467e754157189b71e3e3f2bf14a1",
+      "description": "Slim fp32 EMA weights + model config for fast single-pass inference via load_v6_checkpoint()"
+    },
+    "full_training_checkpoint": {
+      "path": "models/v62_foundation/deform_v62_foundation_full_step30000.pt",
+      "size_mb": 991.79,
+      "sha256": "c4b0884339a52a9237db5449adac767d02bc2818d3e55963e445725c9771b4d2",
+      "description": "Full resumable training checkpoint (model + ema_model + AdamW optimizer state at step 30,000)"
+    }
+  },
+  "architecture_config": {
+    "n_points": 32,
+    "k_xy": 28,
+    "k_r": 8,
+    "d_model": 512,
+    "nhead": 8,
+    "axial_layers": 3,
+    "decoder_layers": 6,
+    "max_queries_base": 1792,
+    "max_queries_highres": 3584,
+    "midpoint_anchored": true,
+    "use_region_head": true,
+    "use_endpoint_probes": true,
+    "use_corner_residual": true,
+    "cross_cell_nms": true
+  },
+  "unseen_benchmarks": {
+    "clean_manga_test_30": {
+      "n_pages": 30,
+      "composite_score": 0.884,
+      "med_composite_score": 0.89237,
+      "strict_iou": 0.85412,
+      "med_strict_iou": 0.85915,
+      "f1_1px": 0.987,
+      "f1_2px": 0.99483,
+      "f1_1to1": 0.85957,
+      "width_rel_err": 0.06848,
+      "detail_recall_short_lt15px": 0.93089,
+      "detail_recall_mid": 0.97639,
+      "detail_recall_long": 0.97448,
+      "thick_multiplicity": 1.06174
+    },
+    "clean_manga_batch50_5": {
+      "n_pages": 5,
+      "strict_iou": 0.86738,
+      "f1_1px": 0.98831,
+      "f1_2px": 0.99527,
+      "b47_cat_strict_iou": 0.8863,
+      "b47_cat_f1_1px": 0.9928
+    },
+    "clean_manga_batch500_multires_25": {
+      "n_pages": 25,
+      "strict_iou": 0.85146,
+      "f1_1px": 0.98674,
+      "f1_2px": 0.99474,
+      "detail_recall_short_lt15px": 0.93415,
+      "thick_multiplicity": 1.05879
+    },
+    "structured_geometry_synth_geom_v1_100": {
+      "n_pages": 100,
+      "strict_iou": 0.88525,
+      "med_strict_iou": 0.90832,
+      "f1_1px": 0.9942,
+      "f1_2px": 0.99771,
+      "detail_recall_short_lt15px": 0.98856,
+      "thick_multiplicity": 1.03424,
+      "width_rel_err": 0.03617
+    },
+    "direct_raw_screentone_raster_5": {
+      "n_pages": 5,
+      "strict_iou": 0.62161,
+      "med_strict_iou": 0.63461,
+      "f1_1px": 0.90641,
+      "f1_2px": 0.9427
+    }
+  }
+}
